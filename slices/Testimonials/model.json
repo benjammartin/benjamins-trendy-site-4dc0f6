@@ -1,0 +1,44 @@
+{
+  "id": "testimonials",
+  "name": "Testimonials",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow"
+          }
+        },
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "quotes": {
+          "type": "Group",
+          "config": {
+            "label": "Quotes",
+            "fields": {
+              "text": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Quote",
+                  "multi": "paragraph,strong,em"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
