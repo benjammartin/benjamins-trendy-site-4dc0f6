@@ -1,0 +1,28 @@
+/* Force accordion content open (services). The original JS toggles height. */
+.accordion-content,
+.accordion-content.first { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; opacity: 1 !important; }
+
+/* Make sure animated reveals show without JS. */
+.large-title,
+.separator-line,
+.stat,
+.logo-wrapper,
+.top-left-image,
+.top-right-image,
+.bottom-left-image,
+.bottom-right-image,
+.center-image,
+.floating-image,
+.inner-images-wrapper > *,
+.left-overlay-block,
+.right-overlay-block,
+.project-thumbnail .image-overlay,
+.accordion-trigger .expand-icon { visibility: visible !important; opacity: 1 !important; transform: none !important; }
+
+/* Testimonials slider: render the first slide statically, hide chrome. */
+.slider .w-slider-arrow-left,
+.slider .w-slider-arrow-right,
+.slider .w-slider-nav { display: none !important; }
+.slider .w-slider-mask { overflow: visible !important; }
+.slider .w-slide { width: 100% !important; transform: none !important; left: 0 !important; }
+.slider .w-slide ~ .w-slide { display: none !important; }
