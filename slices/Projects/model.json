@@ -1,0 +1,67 @@
+{
+  "id": "projects",
+  "name": "Projects",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "",
+      "imageUrl": "",
+      "version": "",
+      "primary": {
+        "heading": {
+          "type": "Text",
+          "config": {
+            "label": "Heading"
+          }
+        },
+        "items": {
+          "type": "Group",
+          "config": {
+            "label": "Items",
+            "fields": {
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name"
+                }
+              },
+              "labels": {
+                "type": "Text",
+                "config": {
+                  "label": "Labels (comma-separated)"
+                }
+              },
+              "description": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Description",
+                  "multi": "paragraph,strong,em"
+                }
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image"
+                }
+              },
+              "align": {
+                "type": "Select",
+                "config": {
+                  "label": "Alignment",
+                  "default_value": "left",
+                  "options": [
+                    "left",
+                    "right"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
