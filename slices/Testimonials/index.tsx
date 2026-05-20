@@ -1,26 +1,37 @@
 import { FC } from "react";
 import { Content } from "@prismicio/client";
-import { SliceComponentProps } from "@prismicio/react";
+import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 
-/**
- * Props for `Testimonials`.
- */
 export type TestimonialsProps = SliceComponentProps<Content.TestimonialsSlice>;
 
-/**
- * Component for "Testimonials" Slices.
- */
-const Testimonials: FC<TestimonialsProps> = ({ slice }) => {
-	return (
-		<section
-			data-slice-type={slice.slice_type}
-			data-slice-variation={slice.variation}
-		>
-			Placeholder component for {slice.slice_type} (variation: {slice.variation}) slices.
-			<br />
-			<strong>You can edit this slice directly in your code editor.</strong>
-		</section>
-	)
-};
+const Testimonials: FC<TestimonialsProps> = ({ slice }) => (
+  <section
+    className="section black-bg"
+    data-slice-type={slice.slice_type}
+    data-slice-variation={slice.variation}
+  >
+    <div className="w-layout-blockcontainer container w-container">
+      <div className="w-layout-vflex flex-block-3">
+        <div id="reviews-section" className="div-block-75">
+          <div className="center-aligned-heading">
+            <h2 className="uppercase-small-heading bottom-margin-small white-text">{slice.primary.eyebrow}</h2>
+            <h2 className="white-text">{slice.primary.heading}</h2>
+          </div>
+          <div className="slider w-slider">
+            <div className="w-slider-mask">
+              {slice.primary.quotes.map((q, i) => (
+                <div className="w-slide" key={i}>
+                  <div className="testimonial-text">
+                    <PrismicRichText field={q.text} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
-export default Testimonials
+export default Testimonials;
