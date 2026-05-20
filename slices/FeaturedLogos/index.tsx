@@ -1,26 +1,29 @@
 import { FC } from "react";
 import { Content } from "@prismicio/client";
+import { PrismicNextImage } from "@prismicio/next";
 import { SliceComponentProps } from "@prismicio/react";
 
-/**
- * Props for `FeaturedLogos`.
- */
 export type FeaturedLogosProps = SliceComponentProps<Content.FeaturedLogosSlice>;
 
-/**
- * Component for "FeaturedLogos" Slices.
- */
-const FeaturedLogos: FC<FeaturedLogosProps> = ({ slice }) => {
-	return (
-		<section
-			data-slice-type={slice.slice_type}
-			data-slice-variation={slice.variation}
-		>
-			Placeholder component for {slice.slice_type} (variation: {slice.variation}) slices.
-			<br />
-			<strong>You can edit this slice directly in your code editor.</strong>
-		</section>
-	)
-};
+const FeaturedLogos: FC<FeaturedLogosProps> = ({ slice }) => (
+  <section
+    className="section"
+    data-slice-type={slice.slice_type}
+    data-slice-variation={slice.variation}
+  >
+    <div className="w-layout-blockcontainer container w-container">
+      <div className="div-block">
+        <h2 className="uppercase-small-heading">{slice.primary.heading}</h2>
+        <div className="w-layout-grid logos-wrapper">
+          {slice.primary.logos.map((logo, i) => (
+            <div className="logo-wrapper" key={i}>
+              <PrismicNextImage field={logo.image} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
-export default FeaturedLogos
+export default FeaturedLogos;
