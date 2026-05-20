@@ -2,25 +2,26 @@ import { FC } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 
-/**
- * Props for `Stats`.
- */
 export type StatsProps = SliceComponentProps<Content.StatsSlice>;
 
-/**
- * Component for "Stats" Slices.
- */
-const Stats: FC<StatsProps> = ({ slice }) => {
-	return (
-		<section
-			data-slice-type={slice.slice_type}
-			data-slice-variation={slice.variation}
-		>
-			Placeholder component for {slice.slice_type} (variation: {slice.variation}) slices.
-			<br />
-			<strong>You can edit this slice directly in your code editor.</strong>
-		</section>
-	)
-};
+const Stats: FC<StatsProps> = ({ slice }) => (
+  <section
+    className="section"
+    data-slice-type={slice.slice_type}
+    data-slice-variation={slice.variation}
+  >
+    <div className="w-layout-blockcontainer container w-container">
+      <h2 className="uppercase-small-heading">{slice.primary.heading}</h2>
+      <div className="w-layout-hflex stats-block">
+        {slice.primary.items.map((item, i) => (
+          <div className="stat-wrapper" key={i}>
+            <div className="stat">{item.value}</div>
+            <div className="grey-text">{item.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
-export default Stats
+export default Stats;
