@@ -1,0 +1,9 @@
+{
+  "repositoryName": "webflow",
+  "routes": [
+    {
+      "type": "page",
+      "path": "/:uid"
+    }
+  ]
+}

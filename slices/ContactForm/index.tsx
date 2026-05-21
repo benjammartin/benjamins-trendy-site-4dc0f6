@@ -37,7 +37,7 @@ const ContactForm: FC<ContactFormProps> = ({ slice }) => (
           </div>
         </div>
         <div className="floating-image-wrapper contact-section">
-          <PrismicNextImage field={slice.primary.image} className="floating-image" />
+          <PrismicNextImage field={slice.primary.image} className="floating-image" fallbackAlt="" />
           <div className="image-overlay" />
         </div>
       </div>

@@ -52,7 +52,7 @@ const Services: FC<ServicesProps> = ({ slice }) => (
                             ))}
                           </div>
                         </div>
-                        <PrismicNextImage field={item.image} className="animated-grid-image" />
+                        <PrismicNextImage field={item.image} className="animated-grid-image" fallbackAlt="" />
                       </div>
                     </div>
                   </div>

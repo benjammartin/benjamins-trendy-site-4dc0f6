@@ -14,10 +14,15 @@
 .center-image,
 .floating-image,
 .inner-images-wrapper > *,
-.left-overlay-block,
-.right-overlay-block,
 .project-thumbnail .image-overlay,
 .accordion-trigger .expand-icon { visibility: visible !important; opacity: 1 !important; transform: none !important; }
+
+/* Hero reveal: Webflow JS slides these white overlay blocks off-screen to reveal
+   the image. Without the JS, they sit translated off-screen (translate(±100%))
+   by default. Hide them defensively so any stray reset (e.g. transform: none in
+   a future override) can't bring them back over the hero. */
+.left-overlay-block,
+.right-overlay-block { display: none !important; }
 
 /* Testimonials slider: render the first slide statically, hide chrome. */
 .slider .w-slider-arrow-left,

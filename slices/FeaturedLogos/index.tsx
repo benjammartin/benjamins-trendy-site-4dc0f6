@@ -17,7 +17,7 @@ const FeaturedLogos: FC<FeaturedLogosProps> = ({ slice }) => (
         <div className="w-layout-grid logos-wrapper">
           {slice.primary.logos.map((logo, i) => (
             <div className="logo-wrapper" key={i}>
-              <PrismicNextImage field={logo.image} />
+              <PrismicNextImage field={logo.image} fallbackAlt="" />
             </div>
           ))}
         </div>

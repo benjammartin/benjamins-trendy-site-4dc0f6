@@ -20,7 +20,7 @@ const Projects: FC<ProjectsProps> = ({ slice }) => (
           return (
             <div className={rightAligned ? "project-thumbnail right-aligned" : "project-thumbnail"} key={i}>
               <div className="floating-image-wrapper">
-                <PrismicNextImage field={item.image} className="floating-image" />
+                <PrismicNextImage field={item.image} className="floating-image" fallbackAlt="" />
                 <div className={rightAligned ? "image-overlay reverse-direction" : "image-overlay"} />
               </div>
               <div className={rightAligned ? "project-content-box left-aligned" : "project-content-box"}>

@@ -31,7 +31,7 @@ const Gallery: FC<GalleryProps> = ({ slice }) => (
             if (!item?.image?.url) return null;
             return (
               <a key={cls} href="#" className={`${cls} w-inline-block`}>
-                <PrismicNextImage field={item.image} className="gallery-image" />
+                <PrismicNextImage field={item.image} className="gallery-image" fallbackAlt="" />
               </a>
             );
           })}
